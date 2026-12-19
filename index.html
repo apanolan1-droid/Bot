@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>aboutYou.ts — ILHXMCV</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="editor-shell">
+    <header class="tab-bar">
+      <div class="tab active">
+        <span class="ts-badge">TS</span>
+        <span>aboutYou.ts</span>
+      </div>
+      <div class="controls">
+        <button id="replayBtn" type="button">Replay</button>
+        <label class="audio-btn">
+          Audio
+          <input id="audioInput" type="file" accept="audio/*" hidden />
+        </label>
+      </div>
+    </header>
+
+    <main class="code-area" id="codeArea"></main>
+
+    <section class="terminal">
+      <div class="terminal-header">TERMINAL</div>
+      <pre id="terminalOutput"></pre>
+    </section>
+
+    <footer class="status-bar">
+      <span>ILHXMCV</span>
+      <span>96 BPM</span>
+      <span>UTF-8</span>
+    </footer>
+  </div>
+
+  <audio id="bgAudio"></audio>
+  <script src="app.js"></script>
+</body>
+</html>
