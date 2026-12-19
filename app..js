@@ -29,6 +29,7 @@ const TERMINAL_LOGS = [
 const codeArea = document.getElementById('codeArea');
 const terminalOutput = document.getElementById('terminalOutput');
 const replayBtn = document.getElementById('replayBtn');
+const audioBtn = document.getElementById('audioBtn');
 const audioInput = document.getElementById('audioInput');
 const bgAudio = document.getElementById('bgAudio');
 
@@ -41,13 +42,6 @@ function sleep(ms, currentRun) {
       else resolve();
     }, ms);
   });
-}
-
-function escapeHtml(str) {
-  return str
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;');
 }
 
 async function playAnimation() {
@@ -106,20 +100,28 @@ async function playAnimation() {
       await sleep(450, currentRun);
     }
   } catch {
-    // Dibatalkan saat replay ditekan
+    // Dibatalkan saat replay atau ganti audio ditekan
   }
 }
 
-replayBtn.addEventListener('click', () => {
+replayBtn?.addEventListener('click', () => {
   bgAudio.currentTime = 0;
   if (bgAudio.src) bgAudio.play().catch(() => {});
   playAnimation();
 });
 
-audioInput.addEventListener('change', (e) => {
+audioBtn?.addEventListener('click', () => {
+  audioInput.value = '';
+  audioInput.click();
+});
+
+audioInput?.addEventListener('change', (e) => {
   const file = e.target.files?.[0];
   if (!file) return;
+  if (bgAudio.src) URL.revokeObjectURL(bgAudio.src);
   bgAudio.src = URL.createObjectURL(file);
+  if (audioBtn) audioBtn.textContent = file.name.slice(0, 14);
+  bgAudio.currentTime = 0;
   bgAudio.play().catch(() => {});
   playAnimation();
 });
